@@ -12,12 +12,11 @@
     --text: #f8fafc;
     --muted: #94a3b8;
     --accent: #3b82f6;
-    --accent-hover: #2563eb;
-    --red: #ef4444;
-    --green: #22c55e;
-    --yellow: #eab308;
-    --blue: #3b82f6;
-    --border: rgba(255,255,255,0.08);
+    --red: #e51c23;
+    --green: #00a651;
+    --yellow: #ffd400;
+    --blue: #0095ff;
+    --border: rgba(255,255,255,0.1);
     --radius: 14px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -34,26 +33,20 @@
   }
   .hidden { display: none !important; }
   .icon { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-  .icon-lg { width: 24px; height: 24px; }
+  .icon-lg { width: 44px; height: 44px; }
   .icon-fill { fill: currentColor; stroke: none; }
 
-  /* Header */
   header {
-    width: 100%;
-    max-width: 480px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 14px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    width: 100%; max-width: 480px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: var(--card);
+    border: 1px solid var(--border); border-radius: var(--radius);
     margin-bottom: 12px;
   }
-  .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 16px; letter-spacing: 0.3px; }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 16px; }
   .brand-badge {
     width: 28px; height: 28px; border-radius: 8px;
-    background: linear-gradient(135deg, var(--red), var(--yellow), var(--green), var(--blue));
+    background: linear-gradient(135deg, var(--green), var(--yellow), var(--red), var(--blue));
     display: flex; align-items: center; justify-content: center; color: #fff;
   }
   .header-actions { display: flex; align-items: center; gap: 8px; }
@@ -62,9 +55,6 @@
     width: 34px; height: 34px; border-radius: 10px;
     display: flex; align-items: center; justify-content: center; cursor: pointer;
   }
-  .icon-btn:active { transform: scale(0.95); }
-
-  /* Status dot */
   .db-status {
     display: inline-flex; align-items: center; gap: 6px;
     font-size: 11px; color: var(--muted); padding: 4px 10px;
@@ -74,22 +64,27 @@
   .dot.online { background: var(--green); box-shadow: 0 0 8px var(--green); }
   .dot.offline { background: var(--red); }
 
-  /* Cards & Forms */
-  .screen { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 12px; }
+  .screen {
+    width: 100%; max-width: 480px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .screen.centered {
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 96px);
+  }
+  .screen.centered .card { width: 100%; }
+
   .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.35);
   }
   .card h2 { font-size: 18px; margin-bottom: 6px; }
   .card p.sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.4; }
   .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--bg); padding: 4px; border-radius: 10px; margin-bottom: 14px; }
-  .tab {
-    background: transparent; color: var(--muted); border: none; padding: 9px; border-radius: 8px;
-    font-weight: 600; font-size: 13px; cursor: pointer;
-  }
+  .tab { background: transparent; color: var(--muted); border: none; padding: 9px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
   .tab.active { background: var(--card-2); color: var(--text); }
   label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
   input[type="text"], input[type="tel"], input[type="password"] {
@@ -102,102 +97,104 @@
     width: 100%; border: none; border-radius: 10px; padding: 12px;
     font-weight: 700; font-size: 14px; cursor: pointer;
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    transition: opacity 0.15s, transform 0.1s;
   }
-  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
   .btn-primary { background: var(--accent); color: #fff; }
-  .btn-success { background: var(--green); color: #052e16; }
+  .btn-success { background: var(--green); color: #fff; }
   .btn-danger { background: var(--red); color: #fff; }
   .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
   .btn-sm { padding: 7px 10px; font-size: 12px; width: auto; border-radius: 8px; }
   .row { display: flex; gap: 8px; align-items: center; }
   .msg { font-size: 12px; padding: 9px 11px; border-radius: 8px; margin-top: 10px; display: none; }
   .msg.show { display: block; }
-  .msg.err { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
-  .msg.ok { background: rgba(34,197,94,0.15); color: #86efac; border: 1px solid rgba(34,197,94,0.3); }
+  .msg.err { background: rgba(229,28,35,0.16); color: #fca5a5; border: 1px solid rgba(229,28,35,0.35); }
+  .msg.ok { background: rgba(0,166,81,0.16); color: #86efac; border: 1px solid rgba(0,166,81,0.35); }
 
-  /* Admin Table / List */
+  .room-code-box {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg); border: 1px dashed rgba(255,255,255,0.25);
+    border-radius: 12px; padding: 12px 14px; margin-bottom: 14px;
+  }
+  .room-code-val { font-family: monospace; font-size: 22px; font-weight: 900; letter-spacing: 4px; color: var(--yellow); }
+  .players-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .player-chip {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+  }
+  .player-left { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; }
+  .color-pill { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; }
+
   .stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
   .stat { background: var(--bg); padding: 10px; border-radius: 10px; text-align: center; border: 1px solid var(--border); }
   .stat .num { font-size: 20px; font-weight: 800; }
   .stat .lbl { font-size: 11px; color: var(--muted); }
   .user-list { display: flex; flex-direction: column; gap: 10px; max-height: 360px; overflow-y: auto; }
-  .user-item {
-    background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
-    display: flex; flex-direction: column; gap: 8px;
-  }
-  .user-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .user-phone { font-weight: 700; font-size: 14px; }
+  .user-item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .user-top { display: flex; justify-content: space-between; align-items: center; }
   .badge { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
-  .badge-ok { background: rgba(34,197,94,0.18); color: #86efac; }
-  .badge-wait { background: rgba(234,179,8,0.18); color: #fde047; }
-  .code-box {
-    display: flex; align-items: center; justify-content: space-between;
-    background: var(--card); padding: 7px 10px; border-radius: 8px;
-    font-family: monospace; font-size: 14px; letter-spacing: 2px; border: 1px dashed var(--border);
-  }
-  .user-meta { font-size: 11px; color: var(--muted); }
+  .badge-ok { background: rgba(0,166,81,0.2); color: #86efac; }
+  .badge-wait { background: rgba(255,212,0,0.2); color: #fde047; }
+  .code-box { display: flex; align-items: center; justify-content: space-between; background: var(--card); padding: 7px 10px; border-radius: 8px; font-family: monospace; letter-spacing: 2px; border: 1px dashed var(--border); }
   .user-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
-  /* Floating Admin Key */
   .admin-fab {
     position: fixed; right: 14px; bottom: 14px; z-index: 40;
     width: 42px; height: 42px; border-radius: 50%;
-    background: var(--card-2); color: var(--muted);
-    border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+    background: var(--card-2); color: var(--muted); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
   }
-  .admin-fab:hover { color: var(--text); }
 
-  /* Ludo Board */
   .board-wrap {
-    width: 100%; max-width: 420px; aspect-ratio: 1 / 1; margin: 0 auto;
-    background: #1e293b; border-radius: 14px; padding: 6px;
-    border: 2px solid var(--border);
-    box-shadow: 0 14px 40px rgba(0,0,0,0.5);
+    width: 100%; max-width: 430px; aspect-ratio: 1 / 1; margin: 0 auto;
+    background: #fff; border-radius: 6px; padding: 2px;
+    border: 2px solid #0f172a; position: relative;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.55);
   }
   .board {
     width: 100%; height: 100%;
     display: grid; grid-template-columns: repeat(15, 1fr); grid-template-rows: repeat(15, 1fr);
-    gap: 1px; background: #0f172a; border-radius: 8px; overflow: hidden;
+    position: relative;
   }
   .cell {
-    background: #f8fafc; position: relative;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 8px;
+    border: 0.7px solid #111827; background: #ffffff;
+    position: relative; display: flex; align-items: center; justify-content: center;
   }
-  .c-red { background: var(--red); }
   .c-green { background: var(--green); }
   .c-yellow { background: var(--yellow); }
+  .c-red { background: var(--red); }
   .c-blue { background: var(--blue); }
-  .c-dark { background: #1e293b; }
-  .c-center {
-    background: conic-gradient(from 45deg, var(--green) 0 90deg, var(--yellow) 90deg 180deg, var(--blue) 180deg 270deg, var(--red) 270deg 360deg);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .safe-star { color: #334155; width: 65%; height: 65%; opacity: 0.7; }
+  .c-base { border: none; }
+  .dir-arrow { font-weight: 900; font-size: 11px; line-height: 1; user-select: none; }
+  .dir-green { color: var(--green); }
+  .dir-yellow { color: #ca8a04; }
+  .dir-red { color: var(--red); }
+  .dir-blue { color: var(--blue); }
+  .safe-star { color: #111827; width: 72%; height: 72%; }
+
+  .board-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+  .pawns-layer { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
   .pawn {
-    width: 78%; height: 78%; border-radius: 50%;
-    border: 2px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.5);
-    position: absolute; z-index: 5; cursor: pointer;
-    transition: transform 0.15s;
+    position: absolute; width: 5.2%; height: 5.2%;
+    border-radius: 50%; border: 2px solid #111827;
+    box-shadow: inset 0 0 0 2px #fff, 0 2px 5px rgba(0,0,0,0.45);
+    transform: translate(-50%, -50%);
+    pointer-events: auto; cursor: pointer;
+    transition: left 0.16s ease, top 0.16s ease, transform 0.15s ease;
   }
-  .pawn.red { background: #dc2626; }
-  .pawn.green { background: #16a34a; }
-  .pawn.yellow { background: #ca8a04; }
-  .pawn.blue { background: #2563eb; }
+  .pawn.green { background: var(--green); }
+  .pawn.yellow { background: var(--yellow); }
+  .pawn.red { background: var(--red); }
+  .pawn.blue { background: var(--blue); }
   .pawn.movable {
-    animation: pulse 0.9s infinite;
-    box-shadow: 0 0 0 3px #fff, 0 0 12px #38bdf8;
-    z-index: 8;
+    animation: pulse 0.85s infinite;
+    box-shadow: 0 0 0 3px #0f172a, 0 0 12px #38bdf8;
+    z-index: 12;
   }
   @keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.18); }
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.22); }
   }
 
-  /* Game Controls */
   .turn-bar {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     background: var(--card); border: 1px solid var(--border);
@@ -208,12 +205,10 @@
   .dice-btn {
     width: 56px; height: 56px; border-radius: 12px;
     background: #fff; color: #0f172a; border: none;
-    display: flex; align-items: center; justify-content: center;
     font-size: 26px; font-weight: 900; cursor: pointer;
-    box-shadow: 0 4px 14px rgba(255,255,255,0.2);
   }
   .dice-btn.rolling { animation: spin 0.35s linear infinite; }
-  .dice-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .dice-btn:disabled { opacity: 0.45; cursor: not-allowed; }
   @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
   .reactions {
@@ -221,29 +216,21 @@
     background: var(--card); border: 1px solid var(--border);
     padding: 8px; border-radius: var(--radius);
   }
-  .react-btn {
-    background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-    border-radius: 10px; padding: 8px 12px; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-  }
+  .react-btn { background: var(--card-2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+
   .toast {
     position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
     background: #1e293b; color: #fff; border: 1px solid var(--accent);
     padding: 9px 16px; border-radius: 99px; font-size: 13px; font-weight: 600;
-    z-index: 90; box-shadow: 0 8px 25px rgba(0,0,0,0.5);
-    display: none;
+    z-index: 90; display: none;
   }
   .toast.show { display: block; }
 
-  /* Modal */
   .modal-bg {
     position: fixed; inset: 0; background: rgba(0,0,0,0.75);
     display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 80;
   }
-  .modal {
-    width: 100%; max-width: 360px; background: var(--card);
-    border: 1px solid var(--border); border-radius: 16px; padding: 20px; text-align: center;
-  }
+  .modal { width: 100%; max-width: 360px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; text-align: center; }
   .modal h3 { margin-bottom: 8px; font-size: 18px; }
   .modal p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
 </style>
@@ -262,7 +249,7 @@
   <div class="header-actions">
     <span class="db-status"><span id="dbDot" class="dot"></span><span id="dbText">Connexion...</span></span>
     <button id="muteBtn" class="icon-btn" title="Son">
-      <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
     </button>
     <button id="logoutBtn" class="icon-btn hidden" title="Déconnexion">
       <svg class="icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -271,10 +258,10 @@
 </header>
 
 <!-- 1. AUTH SCREEN -->
-<div id="authScreen" class="screen">
+<div id="authScreen" class="screen centered">
   <div class="card">
-    <h2>Bienvenue sur Ludo en Ligne</h2>
-    <p class="sub">Connectez-vous ou créez un compte avec votre numéro et mot de passe pour accéder au jeu.</p>
+    <h2 style="text-align:center;">Bienvenue sur Ludo en Ligne</h2>
+    <p class="sub" style="text-align:center;">Connectez-vous ou inscrivez-vous avec votre numéro et mot de passe.</p>
     <div class="tabs">
       <button id="tabLogin" class="tab active">Se connecter</button>
       <button id="tabSignup" class="tab">Inscription</button>
@@ -289,10 +276,10 @@
 </div>
 
 <!-- 2. ACCESS CODE SCREEN -->
-<div id="accessScreen" class="screen hidden">
+<div id="accessScreen" class="screen centered hidden">
   <div class="card">
-    <h2>Code d'accès requis</h2>
-    <p class="sub">Votre compte (<strong id="accessPhone"></strong>) est bien enregistré. Demandez votre code d'accès à l'administrateur et saisissez-le ci-dessous pour débloquer le jeu.</p>
+    <h2 style="text-align:center;">Code d'accès requis</h2>
+    <p class="sub" style="text-align:center;">Compte <strong id="accessPhone"></strong> enregistré. Saisissez le code envoyé par l'administrateur.</p>
     <label for="accessInput">Code d'accès (6 caractères)</label>
     <input type="text" id="accessInput" placeholder="EX: AB12CD" style="text-transform:uppercase;letter-spacing:2px;font-family:monospace;">
     <button id="accessBtn" class="btn btn-success">Valider mon code</button>
@@ -301,50 +288,83 @@
   </div>
 </div>
 
-<!-- 3. LOBBY SCREEN -->
-<div id="lobbyScreen" class="screen hidden">
+<!-- 3. LOBBY SCREEN (NOM DE ROOM POUR CREER / CODE SEUL POUR REJOINDRE) -->
+<div id="lobbyScreen" class="screen centered hidden">
   <div class="card">
-    <h2>Jouer au Ludo</h2>
-    <p class="sub">Créez une salle pour inviter vos amis ou jouez immédiatement contre l'IA en mode Local.</p>
-    <button id="btnLocal" class="btn btn-primary" style="margin-bottom:10px;">
-      <svg class="icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-      Mode Solo vs IA / Local
+    <h2>Salon Multijoueur</h2>
+    <p class="sub">Entrez un nom de room pour créer une salle et obtenir un code, ou entrez simplement un code pour rejoindre.</p>
+
+    <label for="roomNameInput">Nom de la room (pour créer)</label>
+    <input type="text" id="roomNameInput" placeholder="Ex: Room Akazeim" maxlength="24">
+    <button id="btnCreateRoom" class="btn btn-success" style="margin-bottom:14px;">
+      <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Créer une salle
     </button>
-    <div class="row" style="margin-bottom:10px;">
-      <button id="btnCreateRoom" class="btn btn-success">
-        <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        Créer une salle
-      </button>
-    </div>
-    <label for="joinCodeInput">Rejoindre une salle (code à 6 caractères)</label>
+
+    <label for="joinCodeInput">Code de la room (pour rejoindre)</label>
     <div class="row">
-      <input type="text" id="joinCodeInput" placeholder="CODE" style="margin-bottom:0;text-transform:uppercase;letter-spacing:2px;font-family:monospace;">
-      <button id="btnJoinRoom" class="btn btn-ghost btn-sm" style="height:42px;padding:0 16px;">Rejoindre</button>
+      <input type="text" id="joinCodeInput" placeholder="CODE" maxlength="6" style="margin-bottom:0;text-transform:uppercase;letter-spacing:2px;font-family:monospace;">
+      <button id="btnJoinRoom" class="btn btn-primary btn-sm" style="height:42px;padding:0 16px;">Rejoindre</button>
     </div>
+
+    <button id="btnLocal" class="btn btn-ghost" style="margin-top:12px;">Partie Locale (2-4 joueurs sur cet écran)</button>
     <div id="lobbyMsg" class="msg"></div>
   </div>
 </div>
 
-<!-- 4. GAME SCREEN -->
+<!-- 4. WAITING ROOM SCREEN -->
+<div id="waitingScreen" class="screen centered hidden">
+  <div class="card">
+    <h2 id="waitRoomTitle">Salle d'attente</h2>
+    <p class="sub">Partagez ce code. Il faut <strong>2 à 4 joueurs</strong> pour lancer la partie.</p>
+
+    <div class="room-code-box">
+      <div>
+        <div style="font-size:11px;color:var(--muted);">CODE DE LA ROOM</div>
+        <div id="waitRoomCode" class="room-code-val">------</div>
+      </div>
+      <button id="waitCopyBtn" class="btn btn-ghost btn-sm">Copier</button>
+    </div>
+
+    <div id="waitPlayersList" class="players-list"></div>
+
+    <div id="waitStatusText" style="font-size:12px;color:var(--muted);margin-bottom:12px;text-align:center;">
+      En attente de joueurs (minimum 2)...
+    </div>
+
+    <button id="btnStartGame" class="btn btn-success" disabled>Jouer</button>
+    <button id="btnLeaveRoom" class="btn btn-ghost" style="margin-top:8px;">Quitter la salle</button>
+  </div>
+</div>
+
+<!-- 5. GAME SCREEN -->
 <div id="gameScreen" class="screen hidden">
   <div class="card" style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">
-    <div style="font-size:12px;color:var(--muted);">Mode: <strong id="modeLabel" style="color:var(--text);">Local</strong></div>
-    <div id="roomBadge" class="hidden" style="display:flex;align-items:center;gap:6px;">
-      <span style="font-family:monospace;font-weight:700;letter-spacing:1.5px;" id="activeRoomCode">------</span>
-      <button id="copyRoomBtn" class="btn btn-ghost btn-sm">Copier</button>
-    </div>
+    <div style="font-size:12px;color:var(--muted);">Room: <strong id="gameRoomLabel" style="color:var(--text);">Local</strong></div>
     <button id="backLobbyBtn" class="btn btn-ghost btn-sm">Salon</button>
   </div>
 
   <div class="board-wrap">
     <div id="board" class="board"></div>
+    <svg class="board-overlay" viewBox="0 0 150 150">
+      <rect x="9" y="9" width="42" height="42" rx="7" fill="none" stroke="#ffffff" stroke-width="8"/>
+      <rect x="99" y="9" width="42" height="42" rx="7" fill="none" stroke="#ffffff" stroke-width="8"/>
+      <rect x="9" y="99" width="42" height="42" rx="7" fill="none" stroke="#ffffff" stroke-width="8"/>
+      <rect x="99" y="99" width="42" height="42" rx="7" fill="none" stroke="#ffffff" stroke-width="8"/>
+
+      <polygon points="60,60 90,60 75,75" fill="#ffd400" stroke="#111827" stroke-width="0.9"/>
+      <polygon points="90,60 90,90 75,75" fill="#0095ff" stroke="#111827" stroke-width="0.9"/>
+      <polygon points="60,90 90,90 75,75" fill="#e51c23" stroke="#111827" stroke-width="0.9"/>
+      <polygon points="60,60 60,90 75,75" fill="#00a651" stroke="#111827" stroke-width="0.9"/>
+    </svg>
+    <div id="pawnsLayer" class="pawns-layer"></div>
   </div>
 
   <div class="turn-bar">
     <div class="turn-info">
-      <div id="turnDot" class="turn-dot" style="background:var(--red);"></div>
+      <div id="turnDot" class="turn-dot" style="background:var(--green);"></div>
       <div>
-        <div id="turnText" style="font-weight:700;font-size:14px;">Tour des Rouges</div>
+        <div id="turnText" style="font-weight:700;font-size:14px;">Tour des Verts</div>
         <div id="turnHint" style="font-size:12px;color:var(--muted);">Lancez le dé</div>
       </div>
     </div>
@@ -352,22 +372,22 @@
   </div>
 
   <div class="reactions">
-    <button class="react-btn" data-react="Bravo" title="Bravo">
+    <button class="react-btn" data-react="Bravo">
       <svg class="icon" viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
     </button>
-    <button class="react-btn" data-react="Bien joué" title="Bien joué">
+    <button class="react-btn" data-react="Bien joué">
       <svg class="icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
     </button>
-    <button class="react-btn" data-react="Vite !" title="Vite !">
+    <button class="react-btn" data-react="Vite !">
       <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
     </button>
-    <button class="react-btn" data-react="Victoire" title="Victoire">
+    <button class="react-btn" data-react="Victoire">
       <svg class="icon" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
     </button>
   </div>
 </div>
 
-<!-- 5. ADMIN SCREEN -->
+<!-- 6. ADMIN SCREEN -->
 <div id="adminScreen" class="screen hidden">
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -384,12 +404,10 @@
   </div>
 </div>
 
-<!-- Floating Admin Key -->
 <button id="adminFab" class="admin-fab" title="Admin">
   <svg class="icon" viewBox="0 0 24 24"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
 </button>
 
-<!-- Admin Code Modal -->
 <div id="adminModal" class="modal-bg hidden">
   <div class="modal">
     <h3>Accès Administrateur</h3>
@@ -403,24 +421,21 @@
   </div>
 </div>
 
-<!-- Victory Modal -->
 <div id="winModal" class="modal-bg hidden">
   <div class="modal">
-    <svg class="icon icon-lg" style="color:var(--yellow);width:48px;height:48px;margin:0 auto 10px;" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+    <svg class="icon icon-lg" style="color:var(--yellow);margin:0 auto 10px;" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
     <h3 id="winTitle">Victoire !</h3>
     <p id="winSub">Bravo au gagnant de la partie.</p>
-    <button id="winRestartBtn" class="btn btn-primary">Nouvelle partie</button>
+    <button id="winRestartBtn" class="btn btn-primary">Rejouer</button>
   </div>
 </div>
 
 <script>
-// ================= TURSO LIBSQL CONFIG =================
 const TURSO_URL = "https://ludo-tsiarolucky33-a11y.aws-ap-northeast-1.turso.io/v2/pipeline";
 const TURSO_TOKEN = "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhIjoicnciLCJpYXQiOjE3OTc4NDMzMDgsImlkIjoiMDFhMjk3Y2YtYTIwMS03ODNmLWEyOWQtZDQyNGZmMjE2MWEwIiwia2lkIjoiajlrNGdRaldLVFllUFNUcGc5c3YyaHJOaDRkekYyZTl6VWRHUUxtbzkwOCIsInJpZCI6IjNjOWY1NGEyLTdhNmMtNGY3My05M2RiLTA0ZGJhYjkzMDRiNiJ9.J4mTjyUUzbg6Wztjk3uz06MD4RVcJ0oSPEK7w0pcCJreEjel6XVChfFLc74wwKevGP5t-q2m4TLFR1bkKKhdCw";
 const ADMIN_CODE = "akazeim";
 const LOCAL_KEY = "ludo_users_v2";
 const SESSION_KEY = "ludo_session_v2";
-
 let tursoOnline = false;
 
 async function tursoExec(sql, args = []) {
@@ -431,35 +446,25 @@ async function tursoExec(sql, args = []) {
   });
   const res = await fetch(TURSO_URL, {
     method: "POST",
-    headers: {
-      "Authorization": "Bearer " + TURSO_TOKEN,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      requests: [
-        { type: "execute", stmt: { sql, args: formattedArgs } },
-        { type: "close" }
-      ]
-    })
+    headers: { "Authorization": "Bearer " + TURSO_TOKEN, "Content-Type": "application/json" },
+    body: JSON.stringify({ requests: [{ type: "execute", stmt: { sql, args: formattedArgs } }, { type: "close" }] })
   });
   if (!res.ok) throw new Error("HTTP " + res.status);
   const data = await res.json();
-  const result = data.results && data.results[0] && data.results[0].response && data.results[0].response.result;
+  const result = data.results?.[0]?.response?.result;
   if (!result) return [];
   const cols = result.cols.map(c => c.name);
   return result.rows.map(row => {
     const obj = {};
-    cols.forEach((col, i) => { obj[col] = row[i] ? row[i].value : null; });
+    cols.forEach((col, i) => { obj[col] = row[i]?.value ?? null; });
     return obj;
   });
 }
 
 function setDbStatus(online) {
   tursoOnline = online;
-  const dot = document.getElementById("dbDot");
-  const txt = document.getElementById("dbText");
-  dot.className = "dot " + (online ? "online" : "offline");
-  txt.textContent = online ? "Turso connecté" : "Mode local";
+  document.getElementById("dbDot").className = "dot " + (online ? "online" : "offline");
+  document.getElementById("dbText").textContent = online ? "Turso connecté" : "Mode local";
 }
 
 async function initTurso() {
@@ -467,18 +472,11 @@ async function initTurso() {
     await tursoExec("CREATE TABLE IF NOT EXISTS users (phone TEXT PRIMARY KEY, password TEXT NOT NULL, access_code TEXT NOT NULL, validated INTEGER DEFAULT 0, created_at TEXT)");
     await tursoExec("CREATE TABLE IF NOT EXISTS rooms (code TEXT PRIMARY KEY, state_json TEXT NOT NULL, updated_at TEXT)");
     setDbStatus(true);
-  } catch (e) {
-    setDbStatus(false);
-  }
+  } catch { setDbStatus(false); }
 }
 
-// Local storage helpers (fallback)
-function getLocalUsers() {
-  try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]"); } catch { return []; }
-}
-function saveLocalUsers(list) {
-  localStorage.setItem(LOCAL_KEY, JSON.stringify(list));
-}
+function getLocalUsers() { try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]"); } catch { return []; } }
+function saveLocalUsers(list) { localStorage.setItem(LOCAL_KEY, JSON.stringify(list)); }
 function genCode() {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let c = "";
@@ -486,102 +484,62 @@ function genCode() {
   return c;
 }
 
-// ================= AUTH OPERATIONS =================
 async function dbFindUser(phone) {
-  if (tursoOnline) {
-    try {
-      const rows = await tursoExec("SELECT * FROM users WHERE phone = ?", [phone]);
-      return rows[0] || null;
-    } catch { setDbStatus(false); }
-  }
+  if (tursoOnline) { try { const r = await tursoExec("SELECT * FROM users WHERE phone = ?", [phone]); return r[0] || null; } catch { setDbStatus(false); } }
   return getLocalUsers().find(u => u.phone === phone) || null;
 }
-
 async function dbRegister(phone, password) {
-  const code = genCode();
-  const now = new Date().toISOString();
-  const user = { phone, password, access_code: code, validated: 0, created_at: now };
-  if (tursoOnline) {
-    try {
-      await tursoExec("INSERT INTO users (phone, password, access_code, validated, created_at) VALUES (?, ?, ?, 0, ?)", [phone, password, code, now]);
-    } catch { setDbStatus(false); }
-  }
-  const local = getLocalUsers().filter(u => u.phone !== phone);
-  local.unshift(user);
-  saveLocalUsers(local);
+  const user = { phone, password, access_code: genCode(), validated: 0, created_at: new Date().toISOString() };
+  if (tursoOnline) { try { await tursoExec("INSERT INTO users (phone, password, access_code, validated, created_at) VALUES (?, ?, ?, 0, ?)", [phone, password, user.access_code, user.created_at]); } catch { setDbStatus(false); } }
+  const l = getLocalUsers().filter(u => u.phone !== phone);
+  l.unshift(user); saveLocalUsers(l);
   return user;
 }
-
 async function dbGetAllUsers() {
-  if (tursoOnline) {
-    try {
-      const rows = await tursoExec("SELECT * FROM users ORDER BY created_at DESC");
-      saveLocalUsers(rows);
-      return rows;
-    } catch { setDbStatus(false); }
-  }
+  if (tursoOnline) { try { const r = await tursoExec("SELECT * FROM users ORDER BY created_at DESC"); saveLocalUsers(r); return r; } catch { setDbStatus(false); } }
   return getLocalUsers();
 }
-
 async function dbSetValidated(phone, val) {
   const v = val ? 1 : 0;
-  if (tursoOnline) {
-    try { await tursoExec("UPDATE users SET validated = ? WHERE phone = ?", [v, phone]); } catch { setDbStatus(false); }
-  }
-  const local = getLocalUsers().map(u => u.phone === phone ? { ...u, validated: v } : u);
-  saveLocalUsers(local);
+  if (tursoOnline) { try { await tursoExec("UPDATE users SET validated = ? WHERE phone = ?", [v, phone]); } catch { setDbStatus(false); } }
+  saveLocalUsers(getLocalUsers().map(u => u.phone === phone ? { ...u, validated: v } : u));
 }
-
 async function dbDeleteUser(phone) {
-  if (tursoOnline) {
-    try { await tursoExec("DELETE FROM users WHERE phone = ?", [phone]); } catch { setDbStatus(false); }
-  }
+  if (tursoOnline) { try { await tursoExec("DELETE FROM users WHERE phone = ?", [phone]); } catch { setDbStatus(false); } }
   saveLocalUsers(getLocalUsers().filter(u => u.phone !== phone));
 }
-
-// ================= ROOMS OPERATIONS =================
-async function dbSaveRoom(code, stateObj) {
-  const json = JSON.stringify(stateObj);
-  const now = new Date().toISOString();
+async function dbSaveRoom(code, obj) {
+  const json = JSON.stringify(obj);
   if (tursoOnline) {
     try {
       await tursoExec(
         "INSERT INTO rooms (code, state_json, updated_at) VALUES (?, ?, ?) ON CONFLICT(code) DO UPDATE SET state_json = excluded.state_json, updated_at = excluded.updated_at",
-        [code, json, now]
+        [code, json, new Date().toISOString()]
       );
       return;
     } catch { setDbStatus(false); }
   }
   localStorage.setItem("ludo_room_" + code, json);
 }
-
 async function dbGetRoom(code) {
-  if (tursoOnline) {
-    try {
-      const rows = await tursoExec("SELECT state_json FROM rooms WHERE code = ?", [code]);
-      return rows[0] ? JSON.parse(rows[0].state_json) : null;
-    } catch { setDbStatus(false); }
-  }
+  if (tursoOnline) { try { const r = await tursoExec("SELECT state_json FROM rooms WHERE code = ?", [code]); return r[0] ? JSON.parse(r[0].state_json) : null; } catch { setDbStatus(false); } }
   const raw = localStorage.getItem("ludo_room_" + code);
   return raw ? JSON.parse(raw) : null;
 }
 
-// ================= UI HELPERS =================
 function showScreen(id) {
-  ["authScreen", "accessScreen", "lobbyScreen", "gameScreen", "adminScreen"].forEach(s => {
+  ["authScreen", "accessScreen", "lobbyScreen", "waitingScreen", "gameScreen", "adminScreen"].forEach(s => {
     document.getElementById(s).classList.toggle("hidden", s !== id);
   });
   document.getElementById("logoutBtn").classList.toggle("hidden", id === "authScreen");
 }
 function showMsg(id, text, type = "err") {
   const el = document.getElementById(id);
-  el.textContent = text;
-  el.className = "msg show " + type;
+  el.textContent = text; el.className = "msg show " + type;
 }
 function toast(text) {
   const t = document.getElementById("toast");
-  t.textContent = text;
-  t.classList.add("show");
+  t.textContent = text; t.classList.add("show");
   clearTimeout(toast._t);
   toast._t = setTimeout(() => t.classList.remove("show"), 2200);
 }
@@ -590,36 +548,24 @@ function copyText(txt) {
   else fallbackCopy(txt);
 }
 function fallbackCopy(txt) {
-  const ta = document.createElement("textarea");
-  ta.value = txt; document.body.appendChild(ta); ta.select();
-  document.execCommand("copy"); ta.remove();
-  toast("Copié : " + txt);
+  const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+  document.execCommand("copy"); ta.remove(); toast("Copié : " + txt);
 }
 
-// ================= AUDIO =================
-let muted = false;
-let audioCtx = null;
+let muted = false, audioCtx = null;
 function beep(freq = 440, dur = 0.08, type = "sine") {
   if (muted) return;
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = type; osc.frequency.value = freq;
-    gain.gain.value = 0.08;
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = type; osc.frequency.value = freq; gain.gain.value = 0.08;
     osc.connect(gain); gain.connect(audioCtx.destination);
     osc.start(); osc.stop(audioCtx.currentTime + dur);
   } catch {}
 }
-document.getElementById("muteBtn").onclick = () => {
-  muted = !muted;
-  toast(muted ? "Son désactivé" : "Son activé");
-};
+document.getElementById("muteBtn").onclick = () => { muted = !muted; toast(muted ? "Son désactivé" : "Son activé"); };
 
-// ================= AUTH UI LOGIC =================
-let authMode = "login";
-let currentUser = null;
-
+let authMode = "login", currentUser = null;
 document.getElementById("tabLogin").onclick = () => {
   authMode = "login";
   document.getElementById("tabLogin").classList.add("active");
@@ -632,94 +578,52 @@ document.getElementById("tabSignup").onclick = () => {
   document.getElementById("tabLogin").classList.remove("active");
   document.getElementById("authSubmit").textContent = "Créer un compte";
 };
-
 document.getElementById("authSubmit").onclick = async () => {
   const phone = document.getElementById("authPhone").value.trim().replace(/\s+/g, "");
   const pass = document.getElementById("authPass").value.trim();
   if (!phone || !pass) return showMsg("authMsg", "Remplissez le numéro et le mot de passe.");
-  const btn = document.getElementById("authSubmit");
-  btn.disabled = true;
-
-  try {
-    if (authMode === "signup") {
-      const existing = await dbFindUser(phone);
-      if (existing) {
-        showMsg("authMsg", "Ce numéro est déjà inscrit. Connectez-vous.");
-      } else {
-        const user = await dbRegister(phone, pass);
-        currentUser = user;
-        localStorage.setItem(SESSION_KEY, JSON.stringify({ phone: user.phone }));
-        document.getElementById("accessPhone").textContent = user.phone;
-        showScreen("accessScreen");
-        toast("Inscription réussie !");
-      }
-    } else {
-      const user = await dbFindUser(phone);
-      if (!user || user.password !== pass) {
-        showMsg("authMsg", "Numéro ou mot de passe incorrect.");
-      } else {
-        currentUser = user;
-        localStorage.setItem(SESSION_KEY, JSON.stringify({ phone: user.phone }));
-        if (Number(user.validated) === 1) {
-          showScreen("lobbyScreen");
-        } else {
-          document.getElementById("accessPhone").textContent = user.phone;
-          showScreen("accessScreen");
-        }
-      }
-    }
-  } finally {
-    btn.disabled = false;
+  if (authMode === "signup") {
+    if (await dbFindUser(phone)) return showMsg("authMsg", "Ce numéro est déjà inscrit.");
+    const u = await dbRegister(phone, pass);
+    currentUser = u; localStorage.setItem(SESSION_KEY, JSON.stringify({ phone: u.phone }));
+    document.getElementById("accessPhone").textContent = u.phone; showScreen("accessScreen");
+  } else {
+    const u = await dbFindUser(phone);
+    if (!u || u.password !== pass) return showMsg("authMsg", "Numéro ou mot de passe incorrect.");
+    currentUser = u; localStorage.setItem(SESSION_KEY, JSON.stringify({ phone: u.phone }));
+    if (Number(u.validated) === 1) showScreen("lobbyScreen");
+    else { document.getElementById("accessPhone").textContent = u.phone; showScreen("accessScreen"); }
   }
 };
-
 document.getElementById("accessBtn").onclick = async () => {
   const code = document.getElementById("accessInput").value.trim().toUpperCase();
-  if (!code || !currentUser) return showMsg("accessMsg", "Entrez votre code d'accès.");
+  if (!code || !currentUser) return showMsg("accessMsg", "Entrez le code.");
   const fresh = await dbFindUser(currentUser.phone);
-  if (!fresh) return showMsg("accessMsg", "Compte introuvable.");
-  if (fresh.access_code.toUpperCase() === code || Number(fresh.validated) === 1) {
+  if (fresh && (fresh.access_code.toUpperCase() === code || Number(fresh.validated) === 1)) {
     await dbSetValidated(fresh.phone, true);
-    currentUser = { ...fresh, validated: 1 };
-    showScreen("lobbyScreen");
-    toast("Accès débloqué !");
-  } else {
-    showMsg("accessMsg", "Code d'accès invalide.");
-  }
+    currentUser = { ...fresh, validated: 1 }; showScreen("lobbyScreen");
+  } else showMsg("accessMsg", "Code d'accès invalide.");
 };
-
-function logout() {
-  currentUser = null;
-  localStorage.removeItem(SESSION_KEY);
-  stopPolling();
-  showScreen("authScreen");
-}
+function logout() { stopPolling(); currentUser = null; localStorage.removeItem(SESSION_KEY); showScreen("authScreen"); }
 document.getElementById("logoutBtn").onclick = logout;
 document.getElementById("accessLogout").onclick = logout;
 
-// ================= ADMIN LOGIC =================
 document.getElementById("adminFab").onclick = () => {
   document.getElementById("adminSecretInput").value = "";
   document.getElementById("adminModalMsg").className = "msg";
   document.getElementById("adminModal").classList.remove("hidden");
 };
-document.getElementById("cancelAdminModal").onclick = () => {
-  document.getElementById("adminModal").classList.add("hidden");
-};
+document.getElementById("cancelAdminModal").onclick = () => document.getElementById("adminModal").classList.add("hidden");
 document.getElementById("confirmAdminModal").onclick = async () => {
-  const val = document.getElementById("adminSecretInput").value.trim();
-  if (val === ADMIN_CODE) {
+  if (document.getElementById("adminSecretInput").value.trim() === ADMIN_CODE) {
     document.getElementById("adminModal").classList.add("hidden");
-    showScreen("adminScreen");
-    await renderAdmin();
-  } else {
-    showMsg("adminModalMsg", "Code administrateur incorrect.");
-  }
+    showScreen("adminScreen"); await renderAdmin();
+  } else showMsg("adminModalMsg", "Code incorrect.");
 };
 document.getElementById("closeAdminBtn").onclick = () => {
-  if (currentUser && Number(currentUser.validated) === 1) showScreen("lobbyScreen");
-  else if (currentUser) showScreen("accessScreen");
-  else showScreen("authScreen");
+  if (!currentUser) showScreen("authScreen");
+  else if (Number(currentUser.validated) === 1) showScreen("lobbyScreen");
+  else showScreen("accessScreen");
 };
 document.getElementById("adminSearch").oninput = () => renderAdmin();
 
@@ -727,65 +631,143 @@ async function renderAdmin() {
   const users = await dbGetAllUsers();
   const q = document.getElementById("adminSearch").value.trim().toLowerCase();
   const filtered = users.filter(u => u.phone.toLowerCase().includes(q));
-
   document.getElementById("statTotal").textContent = users.length;
-  const okCount = users.filter(u => Number(u.validated) === 1).length;
-  document.getElementById("statOk").textContent = okCount;
-  document.getElementById("statWait").textContent = users.length - okCount;
-
+  const ok = users.filter(u => Number(u.validated) === 1).length;
+  document.getElementById("statOk").textContent = ok;
+  document.getElementById("statWait").textContent = users.length - ok;
   const list = document.getElementById("adminList");
   list.innerHTML = "";
-  if (filtered.length === 0) {
-    list.innerHTML = `<div style="text-align:center;color:var(--muted);padding:20px;font-size:13px;">Aucun inscrit trouvé.</div>`;
-    return;
-  }
   filtered.forEach(u => {
     const isOk = Number(u.validated) === 1;
-    const item = document.createElement("div");
-    item.className = "user-item";
-    item.innerHTML = `
-      <div class="user-top">
-        <span class="user-phone">${u.phone}</span>
-        <span class="badge ${isOk ? 'badge-ok' : 'badge-wait'}">${isOk ? 'Validé' : 'En attente'}</span>
-      </div>
-      <div class="user-meta">MDP: <strong>${u.password}</strong></div>
-      <div class="code-box">
-        <span>${u.access_code}</span>
-        <button class="btn btn-ghost btn-sm" data-copy="${u.access_code}">Copier</button>
-      </div>
+    const div = document.createElement("div");
+    div.className = "user-item";
+    div.innerHTML = `
+      <div class="user-top"><strong>${u.phone}</strong><span class="badge ${isOk ? 'badge-ok' : 'badge-wait'}">${isOk ? 'Validé' : 'En attente'}</span></div>
+      <div style="font-size:11px;color:var(--muted);">MDP: <strong>${u.password}</strong></div>
+      <div class="code-box"><span>${u.access_code}</span><button class="btn btn-ghost btn-sm" data-copy="${u.access_code}">Copier</button></div>
       <div class="user-actions">
         <button class="btn ${isOk ? 'btn-ghost' : 'btn-success'} btn-sm" data-toggle="${u.phone}" data-val="${isOk ? 0 : 1}">${isOk ? 'Bloquer' : 'Valider'}</button>
         <button class="btn btn-danger btn-sm" data-del="${u.phone}">Supprimer</button>
-      </div>
-    `;
-    list.appendChild(item);
+      </div>`;
+    list.appendChild(div);
   });
-
-  list.querySelectorAll("[data-copy]").forEach(b => {
-    b.onclick = () => copyText(b.dataset.copy);
-  });
-  list.querySelectorAll("[data-toggle]").forEach(b => {
-    b.onclick = async () => {
-      await dbSetValidated(b.dataset.toggle, b.dataset.val === "1");
-      toast("Statut mis à jour");
-      renderAdmin();
-    };
-  });
-  list.querySelectorAll("[data-del]").forEach(b => {
-    b.onclick = async () => {
-      await dbDeleteUser(b.dataset.del);
-      toast("Compte supprimé");
-      renderAdmin();
-    };
-  });
+  list.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => copyText(b.dataset.copy));
+  list.querySelectorAll("[data-toggle]").forEach(b => b.onclick = async () => { await dbSetValidated(b.dataset.toggle, b.dataset.val === "1"); renderAdmin(); });
+  list.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => { await dbDeleteUser(b.dataset.del); renderAdmin(); });
 }
 
-// ================= LUDO GAME ENGINE =================
-const COLORS = ["red", "green", "yellow", "blue"];
-const COLOR_NAMES = { red: "Rouges", green: "Verts", yellow: "Jaunes", blue: "Bleus" };
-const COLOR_HEX = { red: "#ef4444", green: "#22c55e", yellow: "#eab308", blue: "#3b82f6" };
+const COLORS = ["green", "yellow", "blue", "red"];
+const COLOR_NAMES = { green: "Verts", yellow: "Jaunes", blue: "Bleus", red: "Rouges" };
+const COLOR_HEX = { green: "#00a651", yellow: "#ffd400", blue: "#0095ff", red: "#e51c23" };
 
-// 52-step classic track coordinates (row, col)
+let roomCode = null, myPlayerId = null, roomData = null, pollTimer = null;
+function stopPolling() { if (pollTimer) { clearInterval(pollTimer); pollTimer = null; } }
+
+function createInitialGameState(roomName, players) {
+  return {
+    roomName,
+    started: false,
+    turn: 0,
+    dice: null,
+    rolled: false,
+    winner: null,
+    players,
+    pawns: {
+      green: [-1, -1, -1, -1],
+      yellow: [-1, -1, -1, -1],
+      blue: [-1, -1, -1, -1],
+      red: [-1, -1, -1, -1]
+    }
+  };
+}
+
+function renderWaitingRoom() {
+  if (!roomData) return;
+  document.getElementById("waitRoomTitle").textContent = roomData.roomName || "Salle d'attente";
+  document.getElementById("waitRoomCode").textContent = roomCode;
+  const list = document.getElementById("waitPlayersList");
+  list.innerHTML = "";
+  roomData.players.forEach(p => {
+    const row = document.createElement("div");
+    row.className = "player-chip";
+    row.innerHTML = `<div class="player-left"><span class="color-pill" style="background:${COLOR_HEX[p.color]};"></span><span>${p.name}</span></div><span style="font-size:11px;color:var(--muted);">${p.isHost ? "Hôte" : "Joueur"}</span>`;
+    list.appendChild(row);
+  });
+  const count = roomData.players.length;
+  const me = roomData.players.find(p => p.id === myPlayerId);
+  document.getElementById("btnStartGame").disabled = !(count >= 2 && count <= 4 && me && me.isHost);
+  document.getElementById("waitStatusText").textContent =
+    count < 2 ? "En attente de joueurs (2 à 4)..." : (me?.isHost ? `${count} joueurs prêts. Appuyez sur Jouer.` : `${count} joueurs dans la room.`);
+}
+
+function startRoomPolling(code) {
+  stopPolling();
+  pollTimer = setInterval(async () => {
+    const fresh = await dbGetRoom(code);
+    if (!fresh) return;
+    roomData = fresh;
+    if (roomData.started) {
+      if (!document.getElementById("waitingScreen").classList.contains("hidden")) {
+        showScreen("gameScreen");
+        document.getElementById("gameRoomLabel").textContent = roomData.roomName || code;
+      }
+      renderPawnsAndTurn();
+    } else if (!document.getElementById("waitingScreen").classList.contains("hidden")) {
+      renderWaitingRoom();
+    }
+  }, 1800);
+}
+
+document.getElementById("btnCreateRoom").onclick = async () => {
+  const roomName = document.getElementById("roomNameInput").value.trim();
+  if (!roomName) return showMsg("lobbyMsg", "Entrez un nom de room.");
+  roomCode = genCode();
+  myPlayerId = "p_" + Math.random().toString(36).slice(2, 8);
+  roomData = createInitialGameState(roomName, [{ id: myPlayerId, name: "Hôte", color: COLORS[0], isHost: true }]);
+  await dbSaveRoom(roomCode, roomData);
+  showScreen("waitingScreen"); renderWaitingRoom(); startRoomPolling(roomCode);
+};
+
+document.getElementById("btnJoinRoom").onclick = async () => {
+  const code = document.getElementById("joinCodeInput").value.trim().toUpperCase();
+  if (!code) return showMsg("lobbyMsg", "Entrez le code de la room.");
+  const existing = await dbGetRoom(code);
+  if (!existing) return showMsg("lobbyMsg", "Room introuvable.");
+  if (existing.players.length >= 4) return showMsg("lobbyMsg", "Room complète (4 max).");
+  if (existing.started) return showMsg("lobbyMsg", "La partie a déjà commencé.");
+  roomCode = code;
+  myPlayerId = "p_" + Math.random().toString(36).slice(2, 8);
+  const used = new Set(existing.players.map(p => p.color));
+  const color = COLORS.find(c => !used.has(c)) || COLORS[existing.players.length % 4];
+  existing.players.push({ id: myPlayerId, name: "Joueur " + (existing.players.length + 1), color, isHost: false });
+  roomData = existing;
+  await dbSaveRoom(roomCode, roomData);
+  showScreen("waitingScreen"); renderWaitingRoom(); startRoomPolling(roomCode);
+};
+
+document.getElementById("waitCopyBtn").onclick = () => copyText(roomCode);
+document.getElementById("btnStartGame").onclick = async () => {
+  if (!roomData || roomData.players.length < 2) return;
+  roomData.started = true;
+  await dbSaveRoom(roomCode, roomData);
+  document.getElementById("gameRoomLabel").textContent = roomData.roomName || roomCode;
+  showScreen("gameScreen"); buildBoardGrid(); renderPawnsAndTurn();
+};
+document.getElementById("btnLeaveRoom").onclick = () => { stopPolling(); roomCode = null; showScreen("lobbyScreen"); };
+
+document.getElementById("btnLocal").onclick = () => {
+  stopPolling(); roomCode = null;
+  roomData = createInitialGameState("Local", [
+    { id: "l1", name: "Vert", color: "green", isHost: true },
+    { id: "l2", name: "Jaune", color: "yellow", isHost: false },
+    { id: "l3", name: "Bleu", color: "blue", isHost: false },
+    { id: "l4", name: "Rouge", color: "red", isHost: false }
+  ]);
+  roomData.started = true;
+  document.getElementById("gameRoomLabel").textContent = "Local";
+  showScreen("gameScreen"); buildBoardGrid(); renderPawnsAndTurn();
+};
+
 const TRACK = [
   [6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],
   [0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],
@@ -793,267 +775,150 @@ const TRACK = [
   [14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],
   [7,0],[6,0]
 ];
-const START_IDX = { red: 0, green: 13, yellow: 26, blue: 39 };
+const START_IDX = { green: 0, yellow: 13, blue: 26, red: 39 };
 const SAFE_IDX = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
 const HOME_COL = {
-  red: [[7,1],[7,2],[7,3],[7,4],[7,5],[7,6]],
-  green: [[1,7],[2,7],[3,7],[4,7],[5,7],[6,7]],
-  yellow: [[7,13],[7,12],[7,11],[7,10],[7,9],[7,8]],
-  blue: [[13,7],[12,7],[11,7],[10,7],[9,7],[8,7]]
+  green: [[7,1],[7,2],[7,3],[7,4],[7,5],[7,6]],
+  yellow: [[1,7],[2,7],[3,7],[4,7],[5,7],[6,7]],
+  blue: [[7,13],[7,12],[7,11],[7,10],[7,9],[7,8]],
+  red: [[13,7],[12,7],[11,7],[10,7],[9,7],[8,7]]
 };
-const BASE_POS = {
-  red: [[2,2],[2,3],[3,2],[3,3]],
-  green: [[2,11],[2,12],[3,11],[3,12]],
-  yellow: [[11,11],[11,12],[12,11],[12,12]],
-  blue: [[11,2],[11,3],[12,2],[12,3]]
+const BASE_COORD = {
+  green: [[1.9,1.9],[1.9,4.1],[4.1,1.9],[4.1,4.1]],
+  yellow: [[1.9,10.9],[1.9,13.1],[4.1,10.9],[4.1,13.1]],
+  red: [[10.9,1.9],[10.9,4.1],[13.1,1.9],[13.1,4.1]],
+  blue: [[10.9,10.9],[10.9,13.1],[13.1,10.9],[13.1,13.1]]
 };
 
-let state = null;
-let roomCode = null;
-let pollTimer = null;
-
-function freshState() {
-  return {
-    turn: 0,
-    dice: null,
-    rolled: false,
-    winner: null,
-    pawns: {
-      red: [-1, -1, -1, -1],
-      green: [-1, -1, -1, -1],
-      yellow: [-1, -1, -1, -1],
-      blue: [-1, -1, -1, -1]
+function buildBoardGrid() {
+  const board = document.getElementById("board");
+  board.innerHTML = "";
+  for (let r = 0; r < 15; r++) {
+    for (let c = 0; c < 15; c++) {
+      const cell = document.createElement("div");
+      cell.className = "cell";
+      if (r < 6 && c < 6) cell.classList.add("c-green", "c-base");
+      else if (r < 6 && c > 8) cell.classList.add("c-yellow", "c-base");
+      else if (r > 8 && c < 6) cell.classList.add("c-red", "c-base");
+      else if (r > 8 && c > 8) cell.classList.add("c-blue", "c-base");
+      if (r === 7 && c >= 1 && c <= 5) cell.classList.add("c-green");
+      if (c === 7 && r >= 1 && r <= 5) cell.classList.add("c-yellow");
+      if (r === 7 && c >= 9 && c <= 13) cell.classList.add("c-blue");
+      if (c === 7 && r >= 9 && r <= 13) cell.classList.add("c-red");
+      if (r === 6 && c === 1) cell.innerHTML = `<span class="dir-arrow dir-green">&gt;</span>`;
+      if (r === 1 && c === 8) cell.innerHTML = `<span class="dir-arrow dir-yellow">v</span>`;
+      if (r === 8 && c === 13) cell.innerHTML = `<span class="dir-arrow dir-blue">&lt;</span>`;
+      if (r === 13 && c === 6) cell.innerHTML = `<span class="dir-arrow dir-red">^</span>`;
+      const ti = TRACK.findIndex(([tr, tc]) => tr === r && tc === c);
+      if (SAFE_IDX.has(ti)) {
+        cell.innerHTML = `<svg class="safe-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+      }
+      board.appendChild(cell);
     }
-  };
-}
-
-function getPawnCoords(color, step) {
-  if (step === -1) return null; // handled separately via index
-  if (step >= 0 && step <= 50) {
-    const idx = (START_IDX[color] + step) % 52;
-    return TRACK[idx];
   }
-  const hi = step - 51;
-  if (hi >= 0 && hi < 6) return HOME_COL[color][hi];
-  return [7, 7];
 }
 
-function canMove(color, step, dice) {
+function getPawnRC(color, step, idx) {
+  if (step === -1) return BASE_COORD[color][idx];
+  if (step >= 0 && step <= 50) {
+    const [r, c] = TRACK[(START_IDX[color] + step) % 52];
+    return [r + 0.5, c + 0.5];
+  }
+  const hi = Math.min(step - 51, 5);
+  const [r, c] = HOME_COL[color][hi];
+  return [r + 0.5, c + 0.5];
+}
+function canMove(step, dice) {
   if (step === -1) return dice === 6;
   if (step >= 56) return false;
   return step + dice <= 56;
 }
 
-function renderBoard() {
-  const board = document.getElementById("board");
-  board.innerHTML = "";
-  const cells = [];
-
-  for (let r = 0; r < 15; r++) {
-    for (let c = 0; c < 15; c++) {
-      const cell = document.createElement("div");
-      cell.className = "cell";
-      if (r < 6 && c < 6) cell.classList.add("c-red");
-      else if (r < 6 && c > 8) cell.classList.add("c-green");
-      else if (r > 8 && c > 8) cell.classList.add("c-yellow");
-      else if (r > 8 && c < 6) cell.classList.add("c-blue");
-      else if (r >= 6 && r <= 8 && c >= 6 && c <= 8) cell.classList.add("c-center");
-
-      if (r === 7 && c >= 1 && c <= 5) cell.classList.add("c-red");
-      if (c === 7 && r >= 1 && r <= 5) cell.classList.add("c-green");
-      if (r === 7 && c >= 9 && c <= 13) cell.classList.add("c-yellow");
-      if (c === 7 && r >= 9 && r <= 13) cell.classList.add("c-blue");
-
-      // Safe star
-      const ti = TRACK.findIndex(([tr, tc]) => tr === r && tc === c);
-      if (SAFE_IDX.has(ti)) {
-        cell.innerHTML = `<svg class="safe-star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
-      }
-      board.appendChild(cell);
-      cells.push(cell);
-    }
-  }
-
-  // Place pawns
-  const activeColor = COLORS[state.turn];
+function renderPawnsAndTurn() {
+  if (!roomData) return;
+  const layer = document.getElementById("pawnsLayer");
+  layer.innerHTML = "";
+  const activeColor = COLORS[roomData.turn % 4];
   COLORS.forEach(color => {
-    state.pawns[color].forEach((step, idx) => {
-      const [r, c] = step === -1 ? BASE_POS[color][idx] : getPawnCoords(color, step);
-      const cell = cells[r * 15 + c];
-      if (!cell) return;
+    roomData.pawns[color].forEach((step, idx) => {
+      const [r, c] = getPawnRC(color, step, idx);
       const p = document.createElement("div");
       p.className = "pawn " + color;
-      if (state.rolled && color === activeColor && canMove(color, step, state.dice)) {
+      p.style.top = (r / 15 * 100) + "%";
+      p.style.left = (c / 15 * 100) + "%";
+      if (roomData.rolled && color === activeColor && canMove(step, roomData.dice)) {
         p.classList.add("movable");
         p.onclick = () => movePawn(color, idx);
       }
-      cell.appendChild(p);
+      layer.appendChild(p);
     });
   });
-
-  // Update turn UI
   document.getElementById("turnDot").style.background = COLOR_HEX[activeColor];
   document.getElementById("turnText").textContent = "Tour des " + COLOR_NAMES[activeColor];
-  document.getElementById("diceBtn").textContent = state.dice ? state.dice : "?";
-  document.getElementById("diceBtn").disabled = state.rolled || Boolean(state.winner);
-  document.getElementById("turnHint").textContent = state.rolled ? "Choisissez un pion à déplacer" : "Lancez le dé";
+  document.getElementById("diceBtn").textContent = roomData.dice ? roomData.dice : "?";
+  document.getElementById("diceBtn").disabled = roomData.rolled || Boolean(roomData.winner);
+  document.getElementById("turnHint").textContent = roomData.rolled ? "Choisissez un pion" : "Lancez le dé";
 }
 
-async function syncRoom() {
-  if (roomCode) await dbSaveRoom(roomCode, state);
-}
-
-function nextTurn() {
-  state.turn = (state.turn + 1) % 4;
-  state.rolled = false;
-  state.dice = null;
-}
+function nextTurn() { roomData.turn = (roomData.turn + 1) % 4; roomData.rolled = false; roomData.dice = null; }
+async function syncRoom() { if (roomCode && roomData) await dbSaveRoom(roomCode, roomData); }
 
 async function movePawn(color, idx) {
-  if (!state.rolled || COLORS[state.turn] !== color) return;
-  const step = state.pawns[color][idx];
-  if (!canMove(color, step, state.dice)) return;
-
+  const step = roomData.pawns[color][idx];
+  if (!canMove(step, roomData.dice)) return;
   beep(580, 0.08, "triangle");
-  const nextStep = step === -1 ? 0 : step + state.dice;
-  state.pawns[color][idx] = nextStep;
-
-  let bonus = state.dice === 6 || nextStep === 56;
-
-  // Capture check on track
+  const nextStep = step === -1 ? 0 : step + roomData.dice;
+  roomData.pawns[color][idx] = nextStep;
+  let bonus = roomData.dice === 6 || nextStep === 56;
   if (nextStep >= 0 && nextStep <= 50) {
     const absIdx = (START_IDX[color] + nextStep) % 52;
     if (!SAFE_IDX.has(absIdx)) {
       COLORS.forEach(other => {
         if (other === color) return;
-        state.pawns[other].forEach((os, oidx) => {
-          if (os >= 0 && os <= 50) {
-            const oAbs = (START_IDX[other] + os) % 52;
-            if (oAbs === absIdx) {
-              state.pawns[other][oidx] = -1;
-              bonus = true;
-              beep(260, 0.18, "sawtooth");
-              toast("Pion capturé !");
-            }
+        roomData.pawns[other].forEach((os, oidx) => {
+          if (os >= 0 && os <= 50 && (START_IDX[other] + os) % 52 === absIdx) {
+            roomData.pawns[other][oidx] = -1; bonus = true; beep(260, 0.18, "sawtooth"); toast("Pion capturé !");
           }
         });
       });
     }
   }
-
-  // Victory check
-  if (state.pawns[color].every(s => s === 56)) {
-    state.winner = color;
+  if (roomData.pawns[color].every(s => s === 56)) {
+    roomData.winner = color;
     document.getElementById("winTitle").textContent = "Victoire des " + COLOR_NAMES[color] + " !";
     document.getElementById("winModal").classList.remove("hidden");
-    beep(780, 0.25, "sine");
-  } else if (bonus) {
-    state.rolled = false;
-    state.dice = null;
-    toast("Tour bonus !");
-  } else {
-    nextTurn();
-  }
-
-  renderBoard();
-  await syncRoom();
+  } else if (bonus) { roomData.rolled = false; roomData.dice = null; toast("Tour bonus !"); }
+  else nextTurn();
+  renderPawnsAndTurn(); await syncRoom();
 }
 
 document.getElementById("diceBtn").onclick = async () => {
-  if (state.rolled || state.winner) return;
+  if (!roomData || roomData.rolled || roomData.winner) return;
   const btn = document.getElementById("diceBtn");
-  btn.classList.add("rolling");
-  beep(360, 0.1, "square");
+  btn.classList.add("rolling"); beep(360, 0.1, "square");
   setTimeout(async () => {
     btn.classList.remove("rolling");
-    state.dice = Math.floor(Math.random() * 6) + 1;
-    state.rolled = true;
-    const activeColor = COLORS[state.turn];
-    const hasMove = state.pawns[activeColor].some(s => canMove(activeColor, s, state.dice));
+    roomData.dice = Math.floor(Math.random() * 6) + 1;
+    roomData.rolled = true;
+    const activeColor = COLORS[roomData.turn % 4];
+    const hasMove = roomData.pawns[activeColor].some(s => canMove(s, roomData.dice));
+    renderPawnsAndTurn(); await syncRoom();
     if (!hasMove) {
-      toast("Aucun coup possible (dé: " + state.dice + ")");
-      renderBoard();
-      await syncRoom();
-      setTimeout(async () => {
-        nextTurn();
-        renderBoard();
-        await syncRoom();
-      }, 900);
-    } else {
-      renderBoard();
-      await syncRoom();
+      toast("Aucun coup possible (" + roomData.dice + ")");
+      setTimeout(async () => { nextTurn(); renderPawnsAndTurn(); await syncRoom(); }, 850);
     }
-  }, 380);
+  }, 360);
 };
 
-// ================= LOBBY ACTIONS =================
-function stopPolling() {
-  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
-}
-function startGameUI(mode, code = null) {
-  roomCode = code;
-  document.getElementById("modeLabel").textContent = mode;
-  document.getElementById("roomBadge").classList.toggle("hidden", !code);
-  if (code) document.getElementById("activeRoomCode").textContent = code;
-  showScreen("gameScreen");
-  renderBoard();
-}
-
-document.getElementById("btnLocal").onclick = () => {
-  stopPolling();
-  state = freshState();
-  startGameUI("Local");
-};
-
-document.getElementById("btnCreateRoom").onclick = async () => {
-  stopPolling();
-  const code = genCode();
-  state = freshState();
-  await dbSaveRoom(code, state);
-  startGameUI("Salle en ligne", code);
-  toast("Salle créée : " + code);
-  pollTimer = setInterval(async () => {
-    const remote = await dbGetRoom(code);
-    if (remote) {
-      state = remote;
-      renderBoard();
-    }
-  }, 2000);
-};
-
-document.getElementById("btnJoinRoom").onclick = async () => {
-  const code = document.getElementById("joinCodeInput").value.trim().toUpperCase();
-  if (!code) return showMsg("lobbyMsg", "Entrez un code de salle.");
-  const remote = await dbGetRoom(code);
-  if (!remote) return showMsg("lobbyMsg", "Salle introuvable.");
-  stopPolling();
-  state = remote;
-  startGameUI("Salle en ligne", code);
-  toast("Connecté à la salle " + code);
-  pollTimer = setInterval(async () => {
-    const r = await dbGetRoom(code);
-    if (r) { state = r; renderBoard(); }
-  }, 2000);
-};
-
-document.getElementById("copyRoomBtn").onclick = () => {
-  if (roomCode) copyText(roomCode);
-};
-document.getElementById("backLobbyBtn").onclick = () => {
-  stopPolling();
-  showScreen("lobbyScreen");
-};
+document.getElementById("backLobbyBtn").onclick = () => { stopPolling(); showScreen("lobbyScreen"); };
 document.getElementById("winRestartBtn").onclick = async () => {
   document.getElementById("winModal").classList.add("hidden");
-  state = freshState();
-  renderBoard();
-  await syncRoom();
+  roomData.winner = null; roomData.turn = 0; roomData.dice = null; roomData.rolled = false;
+  COLORS.forEach(c => roomData.pawns[c] = [-1, -1, -1, -1]);
+  renderPawnsAndTurn(); await syncRoom();
 };
-document.querySelectorAll(".react-btn").forEach(b => {
-  b.onclick = () => toast(b.dataset.react);
-});
+document.querySelectorAll(".react-btn").forEach(b => b.onclick = () => toast(b.dataset.react));
 
-// ================= STARTUP =================
 (async () => {
   await initTurso();
   const saved = localStorage.getItem(SESSION_KEY);
@@ -1064,10 +929,7 @@ document.querySelectorAll(".react-btn").forEach(b => {
       if (u) {
         currentUser = u;
         if (Number(u.validated) === 1) showScreen("lobbyScreen");
-        else {
-          document.getElementById("accessPhone").textContent = u.phone;
-          showScreen("accessScreen");
-        }
+        else { document.getElementById("accessPhone").textContent = u.phone; showScreen("accessScreen"); }
         return;
       }
     } catch {}
